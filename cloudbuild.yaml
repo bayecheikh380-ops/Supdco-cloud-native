@@ -1,0 +1,36 @@
+steps:
+  - name: python:3.12-slim
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        pip install -r requirements.txt
+        pytest -v
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+
+  - name: gcr.io/cloud-builders/kubectl
+    args:
+      - set
+      - image
+      - deployment/supdeco-fastapi
+      - fastapi=us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+    env:
+      - CLOUDSDK_COMPUTE_ZONE=us-central1-a
+      - CLOUDSDK_CONTAINER_CLUSTER=supdeco-gke
+
+images:
+  - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+
+options:
+  logging: CLOUD_LOGGING_ONLY
