@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: supdeco-fastapi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: supdeco-fastapi
+  template:
+    metadata:
+      labels:
+        app: supdeco-fastapi
+    spec:
+      containers:
+        - name: fastapi
+          image: us-central1-docker.pkg.dev/supdeco-cloud-native/supdeco-repo/supdeco-fastapi:1.0.0
+          ports:
+            - containerPort: 8000
