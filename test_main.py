@@ -10,7 +10,7 @@ def test_accueil():
     data = response.json()
     assert data["prenom"] == "Baye Cheikh"
     assert data["nom"] == "Ndiaye"
-    assert data["version"] == "1.0.0"
+    assert data["version"] == "9.9.9"
 
 def test_health():
     response = client.get("/health")
