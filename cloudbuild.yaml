@@ -11,26 +11,26 @@ steps:
     args:
       - build
       - -t
-      - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+      - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$_IMAGE_TAG
       - .
 
   - name: gcr.io/cloud-builders/docker
     args:
       - push
-      - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+      - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$_IMAGE_TAG
 
   - name: gcr.io/cloud-builders/kubectl
     args:
       - set
       - image
       - deployment/supdeco-fastapi
-      - fastapi=us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+      - fastapi=us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$_IMAGE_TAG
     env:
       - CLOUDSDK_COMPUTE_ZONE=us-central1-a
       - CLOUDSDK_CONTAINER_CLUSTER=supdeco-gke
 
 images:
-  - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$SHORT_SHA
+  - us-central1-docker.pkg.dev/$PROJECT_ID/supdeco-repo/supdeco-fastapi:$_IMAGE_TAG
 
 options:
   logging: CLOUD_LOGGING_ONLY
